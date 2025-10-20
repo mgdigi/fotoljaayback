@@ -5,7 +5,6 @@ import { requireRole, canPerformAdminActions } from '../middlewares/rbac.middlew
 
 const router = Router();
 
-// Toutes les routes nécessitent une authentification ADMIN
 router.get(
   '/',
   authenticateToken,

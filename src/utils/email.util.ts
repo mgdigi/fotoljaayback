@@ -11,7 +11,6 @@ class EmailService {
     const emailUser = process.env.EMAIL_USER;
     const emailPassword = process.env.EMAIL_PASSWORD;
 
-    // Ne pas initialiser si les credentials ne sont pas configurés
     if (!emailUser || !emailPassword || emailPassword === 'your_app_password') {
       console.warn('⚠️  Email service not configured. Emails will not be sent.');
       return;
@@ -21,10 +20,10 @@ class EmailService {
       this.transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST || 'smtp.gmail.com',
         port: parseInt(process.env.EMAIL_PORT || '587'),
-        secure: false, // true for 465, false for other ports
+        secure: false, 
         auth: {
           user: emailUser,
-          pass: emailPassword.replace(/\s/g, ''), // Enlever les espaces
+          pass: emailPassword.replace(/\s/g, ''), 
         },
       });
 

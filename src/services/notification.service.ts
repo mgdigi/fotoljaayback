@@ -3,7 +3,6 @@ import { PrismaClient, NotificationType } from '@prisma/client';
 const prisma = new PrismaClient();
 
 export class NotificationService {
-  // Récupérer les notifications d'un utilisateur
   async getUserNotifications(userId: string, page = 1, limit = 20) {
     const skip = (page - 1) * limit;
 
@@ -30,7 +29,6 @@ export class NotificationService {
     };
   }
 
-  // Marquer une notification comme lue
   async markAsRead(id: string, userId: string) {
     const notification = await prisma.notification.findUnique({
       where: { id },
@@ -50,7 +48,6 @@ export class NotificationService {
     });
   }
 
-  // Marquer toutes les notifications comme lues
   async markAllAsRead(userId: string) {
     await prisma.notification.updateMany({
       where: { userId, isRead: false },
@@ -60,7 +57,6 @@ export class NotificationService {
     return { message: 'All notifications marked as read' };
   }
 
-  // Supprimer une notification
   async deleteNotification(id: string, userId: string) {
     const notification = await prisma.notification.findUnique({
       where: { id },
@@ -81,7 +77,6 @@ export class NotificationService {
     return { message: 'Notification deleted successfully' };
   }
 
-  // Créer une notification
   async createNotification(data: {
     type: NotificationType;
     message: string;
@@ -94,7 +89,6 @@ export class NotificationService {
     });
   }
 
-  // Récupérer le nombre de notifications non lues
   async getUnreadCount(userId: string) {
     const count = await prisma.notification.count({
       where: { userId, isRead: false },

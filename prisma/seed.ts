@@ -6,7 +6,6 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Début du seeding...');
 
-  // Nettoyer les données existantes (optionnel)
   await prisma.photo.deleteMany();
   await prisma.product.deleteMany();
   await prisma.notification.deleteMany();
@@ -14,12 +13,10 @@ async function main() {
 
   console.log('Données existantes supprimées');
 
-  // === CRÉATION DES UTILISATEURS ===
   const hashedPassword = await bcrypt.hash('admin123', 12);
   const hashedPasswordMod = await bcrypt.hash('moderator123', 12);
   const hashedPasswordSeller = await bcrypt.hash('seller123', 12);
 
-  // Créer un utilisateur admin
   const admin = await prisma.user.create({
     data: {
       email: 'admin@fotoljay.com',
@@ -31,7 +28,6 @@ async function main() {
     },
   });
 
-  // Créer un utilisateur modérateur
   const moderator = await prisma.user.create({
     data: {
       email: 'moderator@fotoljay.com',
@@ -43,7 +39,6 @@ async function main() {
     },
   });
 
-  // Créer des vendeurs
   const seller1 = await prisma.user.create({
     data: {
       email: 'amina.diop@email.com',
@@ -80,9 +75,7 @@ async function main() {
 
   console.log('✅ Utilisateurs créés avec succès');
 
-  // === CRÉATION DES PRODUITS AVEC PHOTOS ===
-  
-  // Produit 1: Téléphone (VIP - Approuvé)
+ 
   const product1 = await prisma.product.create({
     data: {
       title: 'iPhone 14 Pro Max 256GB - Excellent état',
@@ -107,7 +100,6 @@ Contact: WhatsApp ou appel direct.`,
     },
   });
 
-  // Photos pour iPhone
   await prisma.photo.createMany({
     data: [
       {
@@ -131,7 +123,6 @@ Contact: WhatsApp ou appel direct.`,
     ],
   });
 
-  // Produit 2: Voiture (Approuvé)
   const product2 = await prisma.product.create({
     data: {
       title: 'Toyota Corolla 2019 - Automatique',
@@ -159,7 +150,6 @@ Prix: 8,500,000 FCFA (négociable)`,
     },
   });
 
-  // Photos pour Toyota
   await prisma.photo.createMany({
     data: [
       {
@@ -189,7 +179,6 @@ Prix: 8,500,000 FCFA (négociable)`,
     ],
   });
 
-  // Produit 3: Appartement (En attente)
   const product3 = await prisma.product.create({
     data: {
       title: 'Appartement F4 meublé - Almadies',
@@ -216,7 +205,6 @@ Disponible immédiatement`,
     },
   });
 
-  // Photos pour appartement
   await prisma.photo.createMany({
     data: [
       {
@@ -246,7 +234,6 @@ Disponible immédiatement`,
     ],
   });
 
-  // Produit 4: Électroménager (VIP - Approuvé)
   const product4 = await prisma.product.create({
     data: {
       title: 'Réfrigérateur Samsung 500L - Neuf sous garantie',
@@ -274,7 +261,6 @@ Prix de vente: 650,000 FCFA (ferme)`,
     },
   });
 
-  // Photos pour réfrigérateur
   await prisma.photo.createMany({
     data: [
       {
@@ -298,7 +284,6 @@ Prix de vente: 650,000 FCFA (ferme)`,
     ],
   });
 
-  // Produit 5: Mobilier (Rejeté - pour exemple)
   const product5 = await prisma.product.create({
     data: {
       title: 'Salon complet en cuir - Occasion',
@@ -313,7 +298,6 @@ Prix négociable.`,
     },
   });
 
-  // Photos pour salon
   await prisma.photo.createMany({
     data: [
       {
@@ -331,7 +315,6 @@ Prix négociable.`,
     ],
   });
 
-  // Produit 6: Ordinateur portable (Approuvé)
   const product6 = await prisma.product.create({
     data: {
       title: 'MacBook Pro 16" 2021 - M1 Pro - 16Go RAM - 512 Go SSD',
@@ -358,7 +341,6 @@ Livré avec boîte d'origine, chargeur et facture.`,
     },
   });
 
-  // Photos pour MacBook
   await prisma.photo.createMany({
     data: [
       {
@@ -382,7 +364,6 @@ Livré avec boîte d'origine, chargeur et facture.`,
     ],
   });
 
-  // Produit 7: Télévision (Approuvé)
   const product7 = await prisma.product.create({
     data: {
       title: 'Smart TV Samsung QLED 65" - 4K UHD - Comme neuve',
@@ -411,7 +392,6 @@ Prix: 950,000 FCFA (prix d'achat: 1,200,000 FCFA)`,
     },
   });
 
-  // Photos pour TV
   await prisma.photo.createMany({
     data: [
       {
@@ -435,7 +415,6 @@ Prix: 950,000 FCFA (prix d'achat: 1,200,000 FCFA)`,
     ],
   });
 
-  // Produit 8: Vélo (Pending)
   const product8 = await prisma.product.create({
     data: {
       title: 'VTT Décathlon Rockrider - Excellent état',
@@ -461,7 +440,6 @@ Prix de vente: 180,000 FCFA`,
     },
   });
 
-  // Photos pour Vélo
   await prisma.photo.createMany({
     data: [
       {
@@ -484,8 +462,6 @@ Prix de vente: 180,000 FCFA`,
       },
     ],
   });
-
-  // Produit 9: Appareil photo (Approuvé, VIP)
   const product9 = await prisma.product.create({
     data: {
       title: 'Canon EOS 5D Mark IV - Boîtier + Objectifs',
@@ -514,7 +490,6 @@ Prix ferme, pas d'échange.`,
     },
   });
 
-  // Photos pour appareil photo
   await prisma.photo.createMany({
     data: [
       {
@@ -544,7 +519,6 @@ Prix ferme, pas d'échange.`,
     ],
   });
 
-  // Produit 10: Montre (Approved)
   const product10 = await prisma.product.create({
     data: {
       title: 'Montre Rolex Submariner Date - Authentique',
@@ -573,7 +547,6 @@ Prix: 8,500,000 FCFA`,
     },
   });
 
-  // Photos pour montre
   await prisma.photo.createMany({
     data: [
       {
@@ -599,7 +572,6 @@ Prix: 8,500,000 FCFA`,
 
   console.log('✅ Produits et photos créés avec succès');
 
-  // === CRÉATION DE NOTIFICATIONS ===
   await prisma.notification.createMany({
     data: [
       {

@@ -5,7 +5,6 @@ import EmailService from '../utils/email.util';
 const prisma = new PrismaClient();
 
 export class ProductService {
-  // Créer un produit (vendeur authentifié)
   async createProduct(data: {
     title: string;
     description: string;
@@ -50,7 +49,6 @@ export class ProductService {
       },
     });
 
-    // Envoyer un email de confirmation au vendeur
     await EmailService.sendProductSubmittedEmail({
       sellerName: `${seller.firstName} ${seller.lastName}`,
       sellerEmail: seller.email,
@@ -60,7 +58,6 @@ export class ProductService {
     return product;
   }
 
-  // Récupérer tous les produits (avec filtres)
   async getProducts(filters?: {
     status?: ProductStatus;
     sellerEmail?: string;
@@ -95,7 +92,7 @@ export class ProductService {
         skip,
         take: limit,
         orderBy: [
-          { isVip: 'desc' }, // VIP en premier
+          { isVip: 'desc' }, 
           { publishedAt: 'desc' },
           { createdAt: 'desc' },
         ],
@@ -127,7 +124,6 @@ export class ProductService {
     };
   }
 
-  // Récupérer un produit par ID
   async getProductById(id: string) {
     const product = await prisma.product.findUnique({
       where: { id },
@@ -153,7 +149,6 @@ export class ProductService {
     return product;
   }
 
-  // Incrémenter les vues d'un produit
   async incrementProductViews(id: string) {
     const product = await prisma.product.findUnique({
       where: { id },
@@ -176,7 +171,6 @@ export class ProductService {
       throw new Error('Product not found');
     }
 
-    // Incrémenter le nombre de vues
     const updatedProduct = await prisma.product.update({
       where: { id },
       data: { views: { increment: 1 } },
@@ -198,7 +192,6 @@ export class ProductService {
     return updatedProduct;
   }
 
-  // Supprimer un produit (admin/modérateur seulement)
   async deleteProduct(id: string) {
     const product = await prisma.product.findUnique({
       where: { id },
@@ -209,7 +202,6 @@ export class ProductService {
       throw new Error('Product not found');
     }
 
-    // Supprimer les images de Cloudinary
     if (product.photos.length > 0) {
       const publicIds = product.photos
         .filter((photo) => photo.publicId)
@@ -231,7 +223,6 @@ export class ProductService {
     return { message: 'Product deleted successfully' };
   }
 
-  // Modération: Approuver un produit
   async approveProduct(id: string) {
     const product = await prisma.product.findUnique({
       where: { id },
@@ -261,7 +252,6 @@ export class ProductService {
       },
     });
 
-    // Créer une notification (email au vendeur)
     await prisma.notification.create({
       data: {
         type: 'PRODUCT_APPROVED',
@@ -271,7 +261,6 @@ export class ProductService {
       },
     });
 
-    // Envoyer un email d'approbation au vendeur
     await EmailService.sendProductApprovedEmail({
       sellerName: `${updatedProduct.seller.firstName} ${updatedProduct.seller.lastName}`,
       sellerEmail: updatedProduct.seller.email,
@@ -281,7 +270,6 @@ export class ProductService {
     return updatedProduct;
   }
 
-  // Modération: Rejeter un produit
   async rejectProduct(id: string, reason?: string) {
     const product = await prisma.product.findUnique({
       where: { id },
@@ -319,7 +307,6 @@ export class ProductService {
       },
     });
 
-    // Créer une notification (email au vendeur)
     const message = reason
       ? `Votre produit "${product.title}" a été rejeté. Raison: ${reason}`
       : `Votre produit "${product.title}" a été rejeté.`;
@@ -333,7 +320,6 @@ export class ProductService {
       },
     });
 
-    // Envoyer un email de rejet au vendeur
     await EmailService.sendProductRejectedEmail({
       sellerName: `${product.seller.firstName} ${product.seller.lastName}`,
       sellerEmail: product.seller.email,
@@ -344,7 +330,6 @@ export class ProductService {
     return updatedProduct;
   }
 
-  // Récupérer les produits en attente de modération
   async getPendingProducts(page = 1, limit = 20) {
     const skip = (page - 1) * limit;
 
@@ -382,7 +367,6 @@ export class ProductService {
     };
   }
 
-  // Marquer les produits expirés (à exécuter par un cron job)
   async expireOldProducts() {
     const oneWeekAgo = new Date();
     oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
@@ -405,7 +389,6 @@ export class ProductService {
       }
     });
 
-    // Mettre à jour le statut des produits expirés
     await prisma.product.updateMany({
       where: {
         status: ProductStatus.APPROVED,
@@ -418,7 +401,6 @@ export class ProductService {
       },
     });
 
-    // Créer des notifications pour chaque produit expiré
     for (const product of expiredProducts) {
       await prisma.notification.create({
         data: {
@@ -433,7 +415,6 @@ export class ProductService {
     return { expired: expiredProducts.length };
   }
 
-  // Envoyer des notifications pour les produits qui vont expirer
   async notifyExpiringProducts() {
     const sixDaysAgo = new Date();
     sixDaysAgo.setDate(sixDaysAgo.getDate() - 6);
@@ -460,9 +441,7 @@ export class ProductService {
       }
     });
 
-    // Créer des notifications pour les produits qui vont expirer
     for (const product of expiringProducts) {
-      // Vérifier si une notification n'a pas déjà été envoyée
       const existingNotification = await prisma.notification.findFirst({
         where: {
           type: 'PRODUCT_EXPIRING',

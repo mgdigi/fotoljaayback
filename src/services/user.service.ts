@@ -3,7 +3,6 @@ import { PrismaClient, UserRole } from '@prisma/client';
 const prisma = new PrismaClient();
 
 export class UserService {
-  // Récupérer tous les utilisateurs (admin seulement)
   async getAllUsers(page = 1, limit = 20) {
     const skip = (page - 1) * limit;
 
@@ -39,7 +38,6 @@ export class UserService {
     };
   }
 
-  // Mettre à jour le statut VIP d'un utilisateur
   async updateVipStatus(userId: string, isVip: boolean) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -65,7 +63,6 @@ export class UserService {
     });
   }
 
-  // Mettre à jour le rôle d'un utilisateur
   async updateUserRole(userId: string, role: UserRole) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -91,7 +88,6 @@ export class UserService {
     });
   }
 
-  // Activer/Désactiver un utilisateur
   async updateUserStatus(userId: string, isActive: boolean) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -117,7 +113,6 @@ export class UserService {
     });
   }
 
-  // Récupérer un utilisateur par ID
   async getUserById(userId: string) {
     const user = await prisma.user.findUnique({
       where: { id: userId },

@@ -23,23 +23,20 @@ const PORT = process.env.PORT || 3000;
 app.use(helmet());
 app.use(cors({
   origin: (origin, callback) => {
-    // Autoriser les requêtes sans origine (comme les apps mobiles)
     if (!origin) return callback(null, true);
 
-    // Liste des origines autorisées
     const allowedOrigins = [
-      "http://localhost:4200",      // Angular dev server (port par défaut)
-      "http://localhost:5173",      // Vite dev server
-      "http://localhost:5174",      // Vite dev server
-      "http://localhost:5176",      // Vite dev server
-      "http://localhost:5177",      // Vite dev server
-      "http://127.0.0.1:4200",     // Angular avec IP locale
-      "http://127.0.0.1:5173",     // Vite avec IP locale
-      /^http:\/\/localhost:\d+$/,   // Tous les ports localhost
-      /^http:\/\/127\.0\.0\.1:\d+$/ // Tous les ports 127.0.0.1
+      "http://localhost:4200",      
+      "http://localhost:5173",    
+      "http://localhost:5174",      
+      "http://localhost:5176",      
+      "http://localhost:5177",      
+      "http://127.0.0.1:4200",     
+      "http://127.0.0.1:5173",     
+      /^http:\/\/localhost:\d+$/,   
+      /^http:\/\/127\.0\.0\.1:\d+$/ 
     ];
 
-    // Vérifier si l'origine correspond à une des origines autorisées
     const isAllowed = allowedOrigins.some(pattern => {
       if (typeof pattern === 'string') {
         return pattern === origin;
@@ -62,10 +59,8 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Servir les fichiers statiques (uploads)
 app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
 
-// Routes API
 app.use('/api/auth', authRoutes);
 app.use('/api/sellers', sellerRoutes);
 app.use('/api/products', productRoutes);
@@ -74,7 +69,6 @@ app.use('/api/users', userRoutes);
 
 console.log('API routes configured');
 
-// Initialiser les tâches cron
 CronService.init();
 
 app.get('/health', (req: express.Request, res: express.Response) => {

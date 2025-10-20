@@ -11,45 +11,33 @@ Toutes les routes protégées nécessitent un token JWT dans le header:
 ```
 Authorization: Bearer <token>
 ```
-
 ---
+
 
 ## Endpoints
 
+
 ### 1. Authentification (`/api/auth`)
 
-#### Inscription utilisateur
-- **POST** `/auth/register`
-- **Body**:
-```json
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "firstName": "John",
-  "lastName": "Doe",
-  "phone": "+33612345678"
-}
-```
 
-#### Inscription admin (premier admin seulement)
-- **POST** `/auth/register-admin`
-- **Body**:
-```json
-{
-  "email": "admin@example.com",
-  "password": "admin123",
-  "firstName": "Admin",
-  "lastName": "User"
-}
-```
+
 
 #### Connexion
 - **POST** `/auth/login`
 - **Body**:
 ```json
+
+compte admin 
 {
-  "email": "user@example.com",
-  "password": "password123"
+  "email": "admin@fotoljay.com",
+  "password": "admin123"
+}
+
+compte vendeur  exemple 
+
+{
+    "email": "amina.diop@email.com", 
+    "password": "seller123"
 }
 ```
 
@@ -116,30 +104,7 @@ Authorization: Bearer <token>
 - **POST** `/products/:id/republish`
 - **Auth**: Required
 
----
 
-### 3. Modération (`/api/products/moderation`)
-
-**Rôles requis**: MODERATOR ou ADMIN
-
-#### Récupérer les produits en attente
-- **GET** `/products/moderation/pending`
-- **Auth**: Required (MODERATOR/ADMIN)
-- **Query params**: `page`, `limit`
-
-#### Approuver un produit
-- **POST** `/products/:id/approve`
-- **Auth**: Required (MODERATOR/ADMIN)
-
-#### Rejeter un produit
-- **POST** `/products/:id/reject`
-- **Auth**: Required (MODERATOR/ADMIN)
-- **Body**:
-```json
-{
-  "reason": "Raison du rejet (optionnel)"
-}
-```
 
 ---
 

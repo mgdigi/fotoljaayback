@@ -5,9 +5,7 @@ import { JwtUtil } from '../utils/jwt.util';
 const prisma = new PrismaClient();
 
 export class AuthService {
-  /**
-   * Register a new user
-   */
+ 
   static async register(data: {
     email: string;
     password: string;
@@ -15,7 +13,6 @@ export class AuthService {
     lastName: string;
     phone?: string;
   }) {
-    // Vérifier si l'email existe déjà
     const existingUser = await prisma.user.findUnique({
       where: { email: data.email },
     });
@@ -50,9 +47,7 @@ export class AuthService {
     return user;
   }
 
-  /**
-   * Register the first Admin user
-   */
+ 
   static async registerAdmin(data: {
     email: string;
     password: string;
@@ -90,9 +85,7 @@ export class AuthService {
     return user;
   }
 
-  /**
-   * Authenticate user and return token
-   */
+ 
   static async login(email: string, password: string) {
     console.log('Tentative de connexion pour:', email);
 
@@ -161,9 +154,7 @@ export class AuthService {
     };
   }
 
-  /**
-   * Get current user info
-   */
+  
   static async getCurrentUser(userId: string) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -182,9 +173,7 @@ export class AuthService {
     };
   }
 
-  /**
-   * Update user profile (first name, last name)
-   */
+ 
   static async updateProfile(userId: string, data: { firstName: string; lastName: string }) {
     const user = await prisma.user.update({
       where: { id: userId },
@@ -205,9 +194,7 @@ export class AuthService {
     return user;
   }
 
-  /**
-   * Complete first login setup (update profile and change password)
-   */
+ 
   static async completeFirstLogin(userId: string, data: {
     firstName: string;
     lastName: string;
@@ -236,9 +223,7 @@ export class AuthService {
     return user;
   }
 
-  /**
-   * Change user password
-   */
+ 
   static async changePassword(userId: string, currentPassword: string, newPassword: string) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -261,7 +246,7 @@ export class AuthService {
       where: { id: userId },
       data: {
         password: hashedNewPassword,
-        forcePasswordChange: false // Reset the force flag
+        forcePasswordChange: false 
       },
     });
 

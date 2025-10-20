@@ -7,10 +7,8 @@ async function updateUserPasswords() {
   try {
     console.log('🔄 Mise à jour des mots de passe utilisateurs...');
 
-    // Générer le hash pour "pass123"
     const hashedPassword = await bcrypt.hash('pass123', 10);
 
-    // Mettre à jour le mot de passe de tous les utilisateurs existants
     const updateResult = await prisma.user.updateMany({
       data: {
         password: hashedPassword
@@ -19,7 +17,6 @@ async function updateUserPasswords() {
 
     console.log(`✅ Mots de passe mis à jour pour ${updateResult.count} utilisateurs`);
 
-    // Vérifier les utilisateurs actuels
     const users = await prisma.user.findMany({
       select: {
         id: true,
@@ -36,7 +33,6 @@ async function updateUserPasswords() {
       console.log(`- ${user.firstName} ${user.lastName} (${user.email}) - Rôle: ${user.role}`);
     });
 
-    // Créer ou mettre à jour les comptes admin et modérateur avec des emails simples
     const adminData = {
       email: 'admin@fotoljay.com',
       password: hashedPassword,
@@ -57,14 +53,12 @@ async function updateUserPasswords() {
       isActive: true
     };
 
-    // Créer ou mettre à jour admin
     const admin = await prisma.user.upsert({
       where: { email: adminData.email },
       update: adminData,
       create: adminData
     });
 
-    // Créer ou mettre à jour modérateur
     const moderator = await prisma.user.upsert({
       where: { email: moderatorData.email },
       update: moderatorData,
@@ -75,7 +69,6 @@ async function updateUserPasswords() {
     console.log(`- Admin: ${admin.email} (pass123)`);
     console.log(`- Modérateur: ${moderator.email} (pass123)`);
 
-    // Supprimer le compte système automatique s'il existe
     try {
       await prisma.user.deleteMany({
         where: { email: 'system-admin@fotoljay.com' }
@@ -85,19 +78,7 @@ async function updateUserPasswords() {
       console.log('\nℹ️ Aucun compte système à supprimer');
     }
 
-    console.log('\n🎉 Mise à jour terminée avec succès !');
-    console.log('\n📧 Informations de connexion :');
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('👑 ADMIN');
-    console.log(`   Email: admin@fotoljay.com`);
-    console.log(`   Mot de passe: pass123`);
-    console.log('');
-    console.log('🛡️ MODÉRATEUR');
-    console.log(`   Email: moderator@fotoljay.com`);
-    console.log(`   Mot de passe: pass123`);
-    console.log('');
-    console.log('👤 VENDEURS');
-    console.log(`   Tous les vendeurs existants ont maintenant le mot de passe: pass123`);
+    
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
   } catch (error) {

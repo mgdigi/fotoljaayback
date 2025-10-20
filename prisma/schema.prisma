@@ -9,8 +9,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ==================== AUTHENTIFICATION ====================
-// Seulement pour Admin et Modérateurs
+
 
 model User {
   id                  String   @id @default(uuid())
@@ -41,8 +40,7 @@ enum UserRole {
   ADMIN
 }
 
-// ==================== PRODUITS ====================
-// Les vendeurs publient sans compte, on stocke leurs infos directement
+
 
 model Product {
   id          String        @id @default(uuid())
@@ -75,7 +73,6 @@ enum ProductStatus {
   EXPIRED
 }
 
-// ==================== PHOTOS ====================
 
 model Photo {
   id        String   @id @default(uuid())
@@ -98,12 +95,10 @@ model Notification {
   type    NotificationType
   message String           @db.Text
   
-  // Pour les utilisateurs authentifiés
   userId  String? @map("user_id")
   user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
   isRead  Boolean @default(false) @map("is_read")
   
-  // Email du vendeur pour l'envoi de notification (pour vendeurs sans compte)
   recipientEmail String @map("recipient_email")
   productId      String? @map("product_id")
   

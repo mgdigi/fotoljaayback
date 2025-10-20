@@ -16,9 +16,7 @@ declare global {
   }
 }
 
-/**
- * Middleware to authenticate JWT tokens
- */
+
 export const authenticateToken = async (req: Request, res: Response, next: NextFunction) => {
   try {
     console.log('Auth middleware - Checking authorization header:', req.headers.authorization);
@@ -65,6 +63,5 @@ export const authenticateToken = async (req: Request, res: Response, next: NextF
   }
 };
 
-// Alias pour compatibilité
 export const authenticate = authenticateToken;
 export const authMiddleware = authenticateToken;

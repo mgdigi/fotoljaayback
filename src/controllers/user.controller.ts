@@ -3,7 +3,6 @@ import userService from '../services/user.service';
 import { UserRole } from '@prisma/client';
 
 export class UserController {
-  // Récupérer tous les utilisateurs
   async getAllUsers(req: Request, res: Response) {
     try {
       const { page, limit } = req.query;
@@ -20,7 +19,6 @@ export class UserController {
     }
   }
 
-  // Récupérer un utilisateur par ID
   async getUserById(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -35,7 +33,6 @@ export class UserController {
     }
   }
 
-  // Mettre à jour le statut VIP
   async updateVipStatus(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -56,7 +53,6 @@ export class UserController {
     }
   }
 
-  // Mettre à jour le rôle
   async updateUserRole(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -77,7 +73,6 @@ export class UserController {
     }
   }
 
-  // Activer/Désactiver un utilisateur
   async updateUserStatus(req: Request, res: Response) {
     try {
       const { id } = req.params;

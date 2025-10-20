@@ -1,7 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { Readable } from 'stream';
 
-// Configuration Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
@@ -9,9 +8,7 @@ cloudinary.config({
 });
 
 export class CloudinaryUtil {
-  /**
-   * Upload une image vers Cloudinary depuis un buffer
-   */
+  
   static async uploadImage(
     fileBuffer: Buffer,
     folder: string = 'fotoljay/products'
@@ -22,9 +19,9 @@ export class CloudinaryUtil {
           folder,
           resource_type: 'image',
           transformation: [
-            { width: 1200, height: 1200, crop: 'limit' }, // Limiter la taille
-            { quality: 'auto' }, // Optimisation automatique
-            { fetch_format: 'auto' }, // Format optimal (WebP si supporté)
+            { width: 1200, height: 1200, crop: 'limit' }, 
+            { quality: 'auto' }, 
+            { fetch_format: 'auto' }, 
           ],
         },
         (error, result) => {
@@ -39,7 +36,6 @@ export class CloudinaryUtil {
         }
       );
 
-      // Convertir le buffer en stream et uploader
       const readableStream = new Readable();
       readableStream.push(fileBuffer);
       readableStream.push(null);
@@ -47,9 +43,7 @@ export class CloudinaryUtil {
     });
   }
 
-  /**
-   * Upload plusieurs images
-   */
+ 
   static async uploadMultipleImages(
     files: Express.Multer.File[],
     folder: string = 'fotoljay/products'
@@ -60,9 +54,7 @@ export class CloudinaryUtil {
     return Promise.all(uploadPromises);
   }
 
-  /**
-   * Supprimer une image de Cloudinary
-   */
+  
   static async deleteImage(publicId: string): Promise<void> {
     try {
       await cloudinary.uploader.destroy(publicId);
@@ -72,9 +64,7 @@ export class CloudinaryUtil {
     }
   }
 
-  /**
-   * Supprimer plusieurs images
-   */
+  
   static async deleteMultipleImages(publicIds: string[]): Promise<void> {
     try {
       await cloudinary.api.delete_resources(publicIds);
@@ -84,9 +74,6 @@ export class CloudinaryUtil {
     }
   }
 
-  /**
-   * Obtenir les détails d'une image
-   */
   static async getImageDetails(publicId: string) {
     try {
       return await cloudinary.api.resource(publicId);

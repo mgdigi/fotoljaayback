@@ -9,19 +9,16 @@ import fs from 'fs';
 
 const router = Router();
 
-// Configuration de Multer pour l'upload de photos
 const uploadDir = path.join(__dirname, '../../public/uploads');
 
-// Créer le dossier uploads s'il n'existe pas
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// Configuration Multer pour upload en mémoire (pour Cloudinary)
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 5 * 1024 * 1024, // 5MB max
+    fileSize: 5 * 1024 * 1024, 
   },
   fileFilter: (req, file, cb) => {
     const allowedTypes = /jpeg|jpg|png|gif|webp/;
@@ -36,10 +33,8 @@ const upload = multer({
   },
 });
 
-// Routes publiques (pas d'authentification requise)
 router.get('/', productController.getProducts.bind(productController));
 
-// Récupérer les produits du vendeur actuellement connecté (AVANT /:id pour éviter les conflits)
 router.get(
   '/seller',
   authenticateToken,
@@ -48,18 +43,15 @@ router.get(
 
 router.get('/:id', productController.getProductById.bind(productController));
 
-// Incrémenter les vues d'un produit (public)
 router.post('/:id/view', productController.incrementProductViews.bind(productController));
 
-// Publier un produit (authentification requise)
 router.post(
   '/',
   authenticateToken,
-  upload.array('photos', 5), // Maximum 5 photos
+  upload.array('photos', 5), 
   productController.createProduct.bind(productController)
 );
 
-// Routes de modération (MODERATOR ou ADMIN)
 router.get(
   '/moderation/pending',
   authenticateToken,
@@ -67,7 +59,6 @@ router.get(
   productController.getPendingProducts.bind(productController)
 );
 
-// Approuver un produit (MODERATOR ou ADMIN)
 router.post(
   '/:id/approve',
   authenticateToken,
@@ -75,7 +66,6 @@ router.post(
   productController.approveProduct.bind(productController)
 );
 
-// Rejeter un produit (MODERATOR ou ADMIN)
 router.post(
   '/:id/reject',
   authenticateToken,
@@ -83,7 +73,6 @@ router.post(
   productController.rejectProduct.bind(productController)
 );
 
-// Supprimer un produit (ADMIN uniquement)
 router.delete(
   '/:id',
   authenticateToken,

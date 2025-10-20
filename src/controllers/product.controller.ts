@@ -4,7 +4,6 @@ import { ProductStatus } from '@prisma/client';
 import CloudinaryUtil from '../utils/cloudinary.util';
 
 export class ProductController {
-  // Créer un produit (vendeur authentifié)
   async createProduct(req: Request, res: Response) {
     try {
       console.log('=== CREATE PRODUCT REQUEST ===');
@@ -17,7 +16,6 @@ export class ProductController {
 
       console.log('Extracted data:', { title, description, userId });
 
-      // Validation
       if (!title || !description) {
         return res.status(400).json({ error: 'Title and description are required' });
       }
@@ -26,7 +24,6 @@ export class ProductController {
         return res.status(401).json({ error: 'Authentication required' });
       }
 
-      // Vérifier que des photos ont été uploadées
       const files = req.files as Express.Multer.File[];
       if (!files || files.length === 0) {
         return res.status(400).json({ error: 'At least one photo is required' });
@@ -36,7 +33,6 @@ export class ProductController {
         return res.status(400).json({ error: 'Maximum 5 photos allowed' });
       }
 
-      // Upload des photos vers Cloudinary
       const uploadedPhotos = await CloudinaryUtil.uploadMultipleImages(files);
 
       const product = await productService.createProduct({
@@ -56,7 +52,6 @@ export class ProductController {
     }
   }
 
-  // Récupérer tous les produits (public)
   async getProducts(req: Request, res: Response) {
     try {
       const { status, search, page, limit } = req.query;
@@ -68,7 +63,6 @@ export class ProductController {
         limit: limit ? parseInt(limit as string) : undefined,
       };
 
-      // Par défaut, ne montrer que les produits approuvés pour le public
       if (!filters.status) {
         filters.status = ProductStatus.APPROVED;
       }
@@ -81,7 +75,6 @@ export class ProductController {
     }
   }
 
-  // Récupérer les produits du vendeur actuellement connecté
   async getCurrentSellerProducts(req: Request, res: Response) {
     try {
       const userId = (req as any).user?.id;
@@ -108,7 +101,6 @@ export class ProductController {
     }
   }
 
-  // Récupérer un produit par ID
   async getProductById(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -123,7 +115,6 @@ export class ProductController {
     }
   }
 
-  // Incrémenter les vues d'un produit
   async incrementProductViews(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -138,7 +129,6 @@ export class ProductController {
     }
   }
 
-  // Supprimer un produit (admin/modérateur uniquement)
   async deleteProduct(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -153,7 +143,6 @@ export class ProductController {
     }
   }
 
-  // Modération: Récupérer les produits en attente
   async getPendingProducts(req: Request, res: Response) {
     try {
       const { page, limit } = req.query;
@@ -170,7 +159,6 @@ export class ProductController {
     }
   }
 
-  // Modération: Approuver un produit
   async approveProduct(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -185,7 +173,6 @@ export class ProductController {
     }
   }
 
-  // Modération: Rejeter un produit
   async rejectProduct(req: Request, res: Response) {
     try {
       const { id } = req.params;

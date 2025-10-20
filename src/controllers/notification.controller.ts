@@ -2,7 +2,6 @@ import { Request, Response } from 'express';
 import notificationService from '../services/notification.service';
 
 export class NotificationController {
-  // Récupérer les notifications de l'utilisateur
   async getUserNotifications(req: Request, res: Response) {
     try {
       const userId = (req as any).user.userId;
@@ -21,7 +20,6 @@ export class NotificationController {
     }
   }
 
-  // Marquer une notification comme lue
   async markAsRead(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -41,7 +39,6 @@ export class NotificationController {
     }
   }
 
-  // Marquer toutes les notifications comme lues
   async markAllAsRead(req: Request, res: Response) {
     try {
       const userId = (req as any).user.userId;
@@ -53,7 +50,6 @@ export class NotificationController {
     }
   }
 
-  // Supprimer une notification
   async deleteNotification(req: Request, res: Response) {
     try {
       const { id } = req.params;
@@ -73,7 +69,6 @@ export class NotificationController {
     }
   }
 
-  // Récupérer le nombre de notifications non lues
   async getUnreadCount(req: Request, res: Response) {
     try {
       const userId = (req as any).user.userId;

@@ -4,7 +4,6 @@ import { authenticateToken } from '../middlewares/auth.middleware';
 
 const router = Router();
 
-// Toutes les routes nécessitent une authentification
 router.get('/', authenticateToken, notificationController.getUserNotifications.bind(notificationController));
 
 router.get('/unread-count', authenticateToken, notificationController.getUnreadCount.bind(notificationController));

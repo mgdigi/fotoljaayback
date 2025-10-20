@@ -230,3 +230,4 @@ Rôles disponibles: `USER`, `MODERATOR`, `ADMIN`
 4. **Produits VIP**: Les utilisateurs VIP voient leurs produits affichés en priorité
 5. **Modération**: Tous les produits doivent être approuvés avant d'être visibles publiquement
 6. **Consultation publique**: Les produits approuvés sont visibles sans authentification
+# fotoljaayback
